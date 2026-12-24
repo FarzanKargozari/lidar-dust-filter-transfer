@@ -6,11 +6,17 @@ from .data import DUST, OBSTACLES
 COUNTS = ("dust_removed", "dust", "solid_removed", "near_obstacle_removed", "near_obstacle")
 
 
-def count(points, labels, removed, near=20.0):
-    dust = labels == DUST
+def kinds(points, labels, near=20.0):
+    """0 for dust, 1 for an obstacle within `near` metres, 2 for any other solid point."""
     obstacle = np.isin(labels, OBSTACLES) & (np.linalg.norm(points, axis=1) <= near)
-    return np.array([(removed & dust).sum(), dust.sum(), (removed & ~dust).sum(),
-                     (removed & obstacle).sum(), obstacle.sum()], dtype=float)
+    return np.where(labels == DUST, 0, np.where(obstacle, 1, 2))
+
+
+def count(kind, removed):
+    """Counts in the order of COUNTS, from the kinds of all points and a mask of the removed ones."""
+    dust, obstacle, _ = np.bincount(kind, minlength=3)
+    hit, lost, other = np.bincount(kind[removed], minlength=3)
+    return np.array([hit, dust, lost + other, lost, obstacle], dtype=float)
 
 
 def scores(counts):

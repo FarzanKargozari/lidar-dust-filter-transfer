@@ -7,32 +7,25 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-def neighbour_distance(points, query, k):
-    """Distance from each query point to its k-th nearest other point."""
-    distance, _ = cKDTree(points).query(query, k=[k + 1], workers=-1)  # the nearest is the point itself
-    return distance[:, 0]
+def neighbour_distances(points, counts):
+    """Distance from each point to its k-th nearest other point, one column for each k in counts."""
+    distance, _ = cKDTree(points).query(points, k=[k + 1 for k in counts], workers=-1)  # the first is the point itself
+    return distance.astype(np.float32)
 
 
 def search_radius(points, scale, min_radius):
+    """A radius that grows with range, because the gap between beams does too."""
     return np.maximum(min_radius, scale * np.hypot(points[:, 0], points[:, 1]))
 
 
-def few_neighbours(points, candidates, scale, min_radius, min_points):
-    """True for candidates with fewer than min_points neighbours inside a radius that grows with range."""
-    dust = np.zeros(len(points), dtype=bool)
-    if candidates.any():
-        query = points[candidates]
-        dust[candidates] = neighbour_distance(points, query, min_points) > search_radius(query, scale, min_radius)
-    return dust
-
-
 def dror(points, intensity, scale=0.0022, min_radius=0.044, min_points=5):
-    return few_neighbours(points, np.ones(len(points), dtype=bool), scale, min_radius, min_points)
+    """Points with fewer than min_points neighbours inside the search radius."""
+    return neighbour_distances(points, [min_points])[:, 0] > search_radius(points, scale, min_radius)
 
 
 def lidror(points, intensity, threshold=8.0, scale=0.0022, min_radius=0.044, min_points=5):
-    """Only points with low intensity can be dust."""
-    return few_neighbours(points, intensity <= threshold, scale, min_radius, min_points)
+    """DROR, applied only to points with low intensity."""
+    return (intensity <= threshold) & dror(points, intensity, scale, min_radius, min_points)
 
 
 def low_intensity(points, intensity, threshold=8.0):

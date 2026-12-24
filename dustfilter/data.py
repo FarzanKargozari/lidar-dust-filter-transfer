@@ -1,6 +1,5 @@
-"""Read LiDARDustX frames and split them by sequence."""
+"""Read LiDARDustX frames, and find out where and when each one was recorded."""
 import re
-from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,6 +18,7 @@ class Frame:
     sensor: str
     sequence: str
     path: Path
+    time: int | None = None  # seconds since 1970, or None when the clock was not set
 
     def load(self):
         """Return points (N, 3), intensity (N,) and labels (N,)."""
@@ -43,32 +43,14 @@ def sequence_of(stem):
     return known.group(1) if known else re.sub(r"[_-]?\d+$", "", stem) or stem
 
 
+def time_of(stem):
+    """Recording time in seconds. A few recordings have a clock that was never set, so theirs is unknown."""
+    known = re.match(r"sequence_\d+_[a-z0-9]+_\d+_(\d+)_\d+$", stem)
+    return int(known.group(1)) if known and int(known.group(1)) > 1_000_000_000 else None
+
+
 def find_frames(root, sensor):
     folder = Path(root) / sensor
     if not folder.is_dir():
         raise FileNotFoundError(f"No folder for sensor {sensor!r} in {root}")
-    return [Frame(sensor, sequence_of(p.stem), p) for p in sorted(folder.rglob("*.bin")) if p.with_suffix(".label").exists()]
-
-
-def split_sequences(names, seed=0):
-    """Give whole sequences to train (50%), tune (20%) or test (30%)."""
-    names = sorted(set(names))
-    order = np.random.default_rng(seed).permutation(len(names))
-    train, tune = round(0.5 * len(names)), round(0.7 * len(names))
-    return {names[j]: "train" if i < train else "tune" if i < tune else "test" for i, j in enumerate(order)}
-
-
-def select(frames, split, limit, seed=0):
-    """Return up to `limit` frames of a split, spread evenly over its sequences and over time."""
-    groups, splits = defaultdict(list), split_sequences((f.sequence for f in frames), seed)
-    for frame in frames:
-        if splits[frame.sequence] == split:
-            groups[frame.sequence].append(frame)
-    if not groups:
-        return []
-    share = max(1, limit // len(groups))
-    chosen = []
-    for name in sorted(groups):
-        group = groups[name]
-        chosen += [group[i] for i in np.unique(np.linspace(0, len(group) - 1, min(share, len(group))).astype(int))]
-    return chosen[:limit]
+    return [Frame(sensor, sequence_of(p.stem), p, time_of(p.stem)) for p in sorted(folder.rglob("*.bin")) if p.with_suffix(".label").exists()]
