@@ -6,7 +6,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 from .data import DUST
 from .features import INTENSITY_COLUMNS, point_features
-from .filters import dror, few_neighbours, low_intensity, lidror
+from .filters import dror, low_intensity, lidror, neighbour_distance, search_radius
 from .metrics import count, scores
 
 SCALES = (0.0022, 0.005, 0.01, 0.02)
@@ -68,15 +68,15 @@ class Tuned:
         for i in range(len(options)):
             results[i] = 0
         for points, intensity, labels in tune:
-            sparse = {}
+            # The distances do not depend on the settings, so they are measured once per cloud
+            distance = {} if self.kind == "Intensity" else {m: neighbour_distance(points, points, m) for m in MIN_POINTS}
             for i, option in enumerate(options):
-                if self.kind == "LIDROR":  # the neighbour test does not depend on the threshold
-                    key = (option["scale"], option["min_points"])
-                    if key not in sparse:
-                        sparse[key] = few_neighbours(points, np.ones(len(points), bool), key[0], 0.044, key[1])
-                    removed = sparse[key] & (intensity <= option["threshold"])
+                if self.kind == "Intensity":
+                    removed = low_intensity(points, intensity, **option)
                 else:
-                    removed = self.apply(points, intensity, option)
+                    removed = distance[option["min_points"]] > search_radius(points, option["scale"], 0.044)
+                    if self.kind == "LIDROR":
+                        removed = removed & (intensity <= option["threshold"])
                 results[i] = results[i] + count(points, labels, removed)
         self.settings = options[choose(results, target)]
         return self

@@ -7,15 +7,22 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
+def neighbour_distance(points, query, k):
+    """Distance from each query point to its k-th nearest other point."""
+    distance, _ = cKDTree(points).query(query, k=[k + 1], workers=-1)  # the nearest is the point itself
+    return distance[:, 0]
+
+
+def search_radius(points, scale, min_radius):
+    return np.maximum(min_radius, scale * np.hypot(points[:, 0], points[:, 1]))
+
+
 def few_neighbours(points, candidates, scale, min_radius, min_points):
     """True for candidates with fewer than min_points neighbours inside a radius that grows with range."""
     dust = np.zeros(len(points), dtype=bool)
     if candidates.any():
         query = points[candidates]
-        radius = np.maximum(min_radius, scale * np.hypot(query[:, 0], query[:, 1]))
-        # The count includes the point itself
-        count = cKDTree(points).query_ball_point(query, radius, return_length=True, workers=-1) - 1
-        dust[candidates] = count < min_points
+        dust[candidates] = neighbour_distance(points, query, min_points) > search_radius(query, scale, min_radius)
     return dust
 
 

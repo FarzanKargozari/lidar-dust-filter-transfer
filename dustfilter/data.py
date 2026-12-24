@@ -1,5 +1,4 @@
 """Read LiDARDustX frames and split them by sequence."""
-import hashlib
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -28,13 +27,20 @@ class Frame:
         if cloud.size != 4 * labels.size:
             raise ValueError(f"{self.path}: {cloud.size / 4:g} points but {labels.size} labels")
         cloud = cloud.reshape(-1, 4)
-        keep = np.isfinite(cloud).all(axis=1) & ~np.isin(labels, IGNORED)
-        return cloud[keep, :3].astype(np.float64), cloud[keep, 3].astype(np.float64), labels[keep]
+        # Missing returns are stored at the origin, with labels. In the Ouster files that is most points.
+        real = np.isfinite(cloud).all(axis=1) & (np.abs(cloud[:, :3]).sum(axis=1) > 1e-3)
+        keep = real & ~np.isin(labels, IGNORED)
+        return cloud[keep, :3], cloud[keep, 3], labels[keep]
 
 
 def sequence_of(stem):
-    """The sequence name is the file name without its last number (the frame)."""
-    return re.sub(r"[_-]?\d+$", "", stem) or stem
+    """The recording that a frame belongs to, named the same way for every sensor.
+
+    LiDARDustX names look like sequence_0111_ls64_0001_1712989108_5012841. For other names, the
+    last number is taken to be the frame.
+    """
+    known = re.match(r"(sequence_\d+)_", stem)
+    return known.group(1) if known else re.sub(r"[_-]?\d+$", "", stem) or stem
 
 
 def find_frames(root, sensor):
@@ -44,17 +50,19 @@ def find_frames(root, sensor):
     return [Frame(sensor, sequence_of(p.stem), p) for p in sorted(folder.rglob("*.bin")) if p.with_suffix(".label").exists()]
 
 
-def split_of(sequence, seed=0):
-    """Give a sequence the same split for every sensor, so that no scene is in two splits."""
-    value = int(hashlib.sha256(f"{seed}:{sequence}".encode()).hexdigest(), 16) % 100
-    return "train" if value < 50 else "tune" if value < 70 else "test"
+def split_sequences(names, seed=0):
+    """Give whole sequences to train (50%), tune (20%) or test (30%)."""
+    names = sorted(set(names))
+    order = np.random.default_rng(seed).permutation(len(names))
+    train, tune = round(0.5 * len(names)), round(0.7 * len(names))
+    return {names[j]: "train" if i < train else "tune" if i < tune else "test" for i, j in enumerate(order)}
 
 
 def select(frames, split, limit, seed=0):
     """Return up to `limit` frames of a split, spread evenly over its sequences and over time."""
-    groups = defaultdict(list)
+    groups, splits = defaultdict(list), split_sequences((f.sequence for f in frames), seed)
     for frame in frames:
-        if split_of(frame.sequence, seed) == split:
+        if splits[frame.sequence] == split:
             groups[frame.sequence].append(frame)
     if not groups:
         return []

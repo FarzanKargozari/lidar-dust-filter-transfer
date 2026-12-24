@@ -1,0 +1,2171 @@
+{
+  "config": {
+    "sensors": [
+      "m1",
+      "ls128"
+    ],
+    "frames": {
+      "train": 400,
+      "tune": 400,
+      "test": 400
+    },
+    "target_dust_recall": 0.9,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_seed": 0,
+    "machine": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+  },
+  "results": [
+    {
+      "method": "no filter",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": null,
+        "interval_95": [
+          null,
+          null
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "no filter",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": null,
+        "interval_95": [
+          null,
+          null
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, published settings [raw]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.07684196203823389,
+        "interval_95": [
+          0.03380955347986924,
+          0.1387620256679694
+        ]
+      },
+      "dust_precision": {
+        "value": 0.09990638843639205,
+        "interval_95": [
+          0.043357951833865635,
+          0.1794280794197453
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0868693018858855,
+        "interval_95": [
+          0.04079257976955675,
+          0.13760314922292202
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.08431827956989248,
+        "interval_95": [
+          0.020654520853796394,
+          0.1186049485655003
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, published settings [raw]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.4544598252909492,
+        "interval_95": [
+          0.32487830011015173,
+          0.8086156560458717
+        ]
+      },
+      "dust_precision": {
+        "value": 0.4558608936651188,
+        "interval_95": [
+          0.2815314244763197,
+          0.617942696404493
+        ]
+      },
+      "dust_f1": {
+        "value": 0.45515928129067196,
+        "interval_95": [
+          0.387908389190063,
+          0.5410489474722529
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0992553605071922,
+        "interval_95": [
+          0.03694309660344067,
+          0.21541352025147234
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [raw]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.7087443590266912,
+        "interval_95": [
+          0.5843362743031796,
+          0.824107411241969
+        ]
+      },
+      "dust_precision": {
+        "value": 0.03832569204616349,
+        "interval_95": [
+          0.017411893654632894,
+          0.06514752655075468
+        ]
+      },
+      "dust_f1": {
+        "value": 0.07271906564720138,
+        "interval_95": [
+          0.03389790328744273,
+          0.12000377465290704
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9328860215053764,
+        "interval_95": [
+          0.8985531599491247,
+          0.9847847078276307
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [raw]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.7829498199882783,
+        "interval_95": [
+          0.6931303193914793,
+          0.9390956807270375
+        ]
+      },
+      "dust_precision": {
+        "value": 0.14484979718020788,
+        "interval_95": [
+          0.058189054752397155,
+          0.27640199773645246
+        ]
+      },
+      "dust_f1": {
+        "value": 0.2444711563337224,
+        "interval_95": [
+          0.10955572902943009,
+          0.3952656785024704
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.8132719279882772,
+        "interval_95": [
+          0.5588989739542226,
+          0.860408802791824
+        ]
+      }
+    },
+    {
+      "method": "DROR, tuned",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.41111640247635894,
+        "interval_95": [
+          0.19734745923658104,
+          0.6893577314853003
+        ]
+      },
+      "dust_precision": {
+        "value": 0.022227310386936535,
+        "interval_95": [
+          0.010744025775405043,
+          0.037092916969082776
+        ]
+      },
+      "dust_f1": {
+        "value": 0.04217442926596917,
+        "interval_95": [
+          0.02069491644968221,
+          0.0696475062817181
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.6890494623655914,
+        "interval_95": [
+          0.5891439779520391,
+          0.9059208975794772
+        ]
+      }
+    },
+    {
+      "method": "DROR, tuned",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.7969042170187827,
+        "interval_95": [
+          0.740336473163715,
+          0.9817000531495702
+        ]
+      },
+      "dust_precision": {
+        "value": 0.11563942607294926,
+        "interval_95": [
+          0.04562936370583477,
+          0.2675705979341327
+        ]
+      },
+      "dust_f1": {
+        "value": 0.20197071556806945,
+        "interval_95": [
+          0.08720200858979216,
+          0.39358140336973113
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.5754358682974969,
+        "interval_95": [
+          0.4836348245916544,
+          0.9853985793212312
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [raw]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.28993468943465545,
+        "interval_95": [
+          0.11586231367786028,
+          0.49979615815794765
+        ]
+      },
+      "dust_precision": {
+        "value": 0.018135241432648965,
+        "interval_95": [
+          0.006656069904341114,
+          0.03559250070790165
+        ]
+      },
+      "dust_f1": {
+        "value": 0.03413533789418986,
+        "interval_95": [
+          0.012785892616959293,
+          0.06604091032636583
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.6316215053763441,
+        "interval_95": [
+          0.5634919353099602,
+          0.8389589320212504
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [raw]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.6279618207697245,
+        "interval_95": [
+          0.5080578370118909,
+          0.9160739104591765
+        ]
+      },
+      "dust_precision": {
+        "value": 0.1373823594285326,
+        "interval_95": [
+          0.06565011738658263,
+          0.25627063015753937
+        ]
+      },
+      "dust_f1": {
+        "value": 0.22544334640666946,
+        "interval_95": [
+          0.12253700796231917,
+          0.3408008390110195
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.44591644486976284,
+        "interval_95": [
+          0.4032098905461351,
+          0.5583013919709502
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [raw]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.7675937894490177,
+        "interval_95": [
+          0.542867776717806,
+          0.9321018424827703
+        ]
+      },
+      "dust_precision": {
+        "value": 0.9868175865931017,
+        "interval_95": [
+          0.9718475506389818,
+          0.9949217788075737
+        ]
+      },
+      "dust_f1": {
+        "value": 0.8635090505361017,
+        "interval_95": [
+          0.6976092997215798,
+          0.9614171617913106
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.00018924731182795698,
+        "interval_95": [
+          0.0,
+          0.0002935582581112303
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [raw]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.21823630375931455,
+        "interval_95": [
+          0.07386777340905781,
+          0.2968578498265665
+        ]
+      },
+      "dust_precision": {
+        "value": 0.9982287610901895,
+        "interval_95": [
+          0.9852140783744557,
+          0.9999595422603325
+        ]
+      },
+      "dust_f1": {
+        "value": 0.35816853507998486,
+        "interval_95": [
+          0.13752497146118722,
+          0.457739766510731
+        ]
+      },
+      "obstacle_loss": {
+        "value": 3.987360068582593e-05,
+        "interval_95": [
+          0.0,
+          6.188118811881188e-05
+        ]
+      }
+    },
+    {
+      "method": "boosted trees, no intensity",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.7944682555880597,
+        "interval_95": [
+          0.5977510802749402,
+          0.942728732432362
+        ]
+      },
+      "dust_precision": {
+        "value": 0.9847579472067949,
+        "interval_95": [
+          0.9617211019634839,
+          0.995615735435133
+        ]
+      },
+      "dust_f1": {
+        "value": 0.8794372826399602,
+        "interval_95": [
+          0.739291636834882,
+          0.9650875765486816
+        ]
+      },
+      "obstacle_loss": {
+        "value": 5.734767025089606e-06,
+        "interval_95": [
+          0.0,
+          2.1889573676923237e-05
+        ]
+      }
+    },
+    {
+      "method": "boosted trees, no intensity",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.1337912701292177,
+        "interval_95": [
+          0.0015600408457107167,
+          0.21249655804093767
+        ]
+      },
+      "dust_precision": {
+        "value": 1.0,
+        "interval_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "dust_f1": {
+        "value": 0.2360068800211693,
+        "interval_95": [
+          0.0031152218181416834,
+          0.3505107810239744
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "no filter",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": null,
+        "interval_95": [
+          null,
+          null
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "no filter",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": null,
+        "interval_95": [
+          null,
+          null
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, published settings [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.07684196203823389,
+        "interval_95": [
+          0.03380955347986924,
+          0.1387620256679694
+        ]
+      },
+      "dust_precision": {
+        "value": 0.09990638843639205,
+        "interval_95": [
+          0.043357951833865635,
+          0.1794280794197453
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0868693018858855,
+        "interval_95": [
+          0.04079257976955675,
+          0.13760314922292202
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.08431827956989248,
+        "interval_95": [
+          0.020654520853796394,
+          0.1186049485655003
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, published settings [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.4544598252909492,
+        "interval_95": [
+          0.32487830011015173,
+          0.8086156560458717
+        ]
+      },
+      "dust_precision": {
+        "value": 0.4558608936651188,
+        "interval_95": [
+          0.2815314244763197,
+          0.617942696404493
+        ]
+      },
+      "dust_f1": {
+        "value": 0.45515928129067196,
+        "interval_95": [
+          0.387908389190063,
+          0.5410489474722529
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0992553605071922,
+        "interval_95": [
+          0.03694309660344067,
+          0.21541352025147234
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.8293478014377396,
+        "interval_95": [
+          0.6808505719244319,
+          0.9104655930652793
+        ]
+      },
+      "dust_precision": {
+        "value": 0.039129917252798255,
+        "interval_95": [
+          0.017380812390859066,
+          0.06474506089584525
+        ]
+      },
+      "dust_f1": {
+        "value": 0.07473377876171523,
+        "interval_95": [
+          0.033871721043923005,
+          0.12081749210574848
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9821763440860215,
+        "interval_95": [
+          0.9775261907775642,
+          0.9990679116081904
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.9315362395690883,
+        "interval_95": [
+          0.8938029380070464,
+          0.9962827628207338
+        ]
+      },
+      "dust_precision": {
+        "value": 0.12315508132378003,
+        "interval_95": [
+          0.04322269629237324,
+          0.2810201442107351
+        ]
+      },
+      "dust_f1": {
+        "value": 0.2175488108559727,
+        "interval_95": [
+          0.0828235181674319,
+          0.4284728342672127
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9521516791770089,
+        "interval_95": [
+          0.9225532754538279,
+          0.9606029994560572
+        ]
+      }
+    },
+    {
+      "method": "DROR, tuned",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.41111640247635894,
+        "interval_95": [
+          0.19734745923658104,
+          0.6893577314853003
+        ]
+      },
+      "dust_precision": {
+        "value": 0.022227310386936535,
+        "interval_95": [
+          0.010744025775405043,
+          0.037092916969082776
+        ]
+      },
+      "dust_f1": {
+        "value": 0.04217442926596917,
+        "interval_95": [
+          0.02069491644968221,
+          0.0696475062817181
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.6890494623655914,
+        "interval_95": [
+          0.5891439779520391,
+          0.9059208975794772
+        ]
+      }
+    },
+    {
+      "method": "DROR, tuned",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.7969042170187827,
+        "interval_95": [
+          0.740336473163715,
+          0.9817000531495702
+        ]
+      },
+      "dust_precision": {
+        "value": 0.11563942607294926,
+        "interval_95": [
+          0.04562936370583477,
+          0.2675705979341327
+        ]
+      },
+      "dust_f1": {
+        "value": 0.20197071556806945,
+        "interval_95": [
+          0.08720200858979216,
+          0.39358140336973113
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.5754358682974969,
+        "interval_95": [
+          0.4836348245916544,
+          0.9853985793212312
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.30443680976030113,
+        "interval_95": [
+          0.1266494120759585,
+          0.5230811078199212
+        ]
+      },
+      "dust_precision": {
+        "value": 0.01669868603460082,
+        "interval_95": [
+          0.006517334368379982,
+          0.030959192834956063
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0316607461344575,
+        "interval_95": [
+          0.012490530972038229,
+          0.05827188295004945
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.6738752688172043,
+        "interval_95": [
+          0.5842656549928757,
+          0.9034347631945067
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.7500383745918339,
+        "interval_95": [
+          0.670502433997797,
+          0.969087014330034
+        ]
+      },
+      "dust_precision": {
+        "value": 0.1139146274780751,
+        "interval_95": [
+          0.04733654246274139,
+          0.25820466285813953
+        ]
+      },
+      "dust_f1": {
+        "value": 0.19778932842686292,
+        "interval_95": [
+          0.08992332074277824,
+          0.37392537738263526
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.5519004754926882,
+        "interval_95": [
+          0.4706398720882842,
+          0.9079518547750592
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.9051239313331972,
+        "interval_95": [
+          0.7843054567581537,
+          0.9993317149455458
+        ]
+      },
+      "dust_precision": {
+        "value": 0.7344217198899653,
+        "interval_95": [
+          0.6022481009242963,
+          0.8214739438626696
+        ]
+      },
+      "dust_f1": {
+        "value": 0.8108864475562124,
+        "interval_95": [
+          0.713744314905434,
+          0.8777021097455877
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.038927598566308244,
+        "interval_95": [
+          0.0012515766664447832,
+          0.05724019585530815
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [raw]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.8298238024801615,
+        "interval_95": [
+          0.7697569612103654,
+          0.8572583823792541
+        ]
+      },
+      "dust_precision": {
+        "value": 0.986628838626632,
+        "interval_95": [
+          0.9558305920263933,
+          0.9985416279017659
+        ]
+      },
+      "dust_f1": {
+        "value": 0.901458233457574,
+        "interval_95": [
+          0.8534508856255145,
+          0.9217706535119633
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.011553375798718063,
+        "interval_95": [
+          0.0009208103130755065,
+          0.02081150413700907
+        ]
+      }
+    },
+    {
+      "method": "boosted trees, no intensity",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.9871060767550325,
+        "interval_95": [
+          0.9705092395223224,
+          0.9999676939377988
+        ]
+      },
+      "dust_precision": {
+        "value": 0.47839558185115305,
+        "interval_95": [
+          0.3339746976543157,
+          0.6109740539797288
+        ]
+      },
+      "dust_f1": {
+        "value": 0.6444580709477467,
+        "interval_95": [
+          0.500631623127998,
+          0.7545319128663699
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.3505663082437276,
+        "interval_95": [
+          0.05555768124325126,
+          0.4180001993003248
+        ]
+      }
+    },
+    {
+      "method": "boosted trees, no intensity",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.7683035174383448,
+        "interval_95": [
+          0.5708920619591793,
+          0.8690686582638993
+        ]
+      },
+      "dust_precision": {
+        "value": 0.9473282738270199,
+        "interval_95": [
+          0.8350342943973225,
+          0.9895876905232253
+        ]
+      },
+      "dust_f1": {
+        "value": 0.848475353109748,
+        "interval_95": [
+          0.6783209539258374,
+          0.9254996454107473
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.11949121285524886,
+        "interval_95": [
+          0.06920415224913495,
+          0.31041173375427517
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [rank]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.7087443590266912,
+        "interval_95": [
+          0.5843362743031796,
+          0.824107411241969
+        ]
+      },
+      "dust_precision": {
+        "value": 0.03832569204616349,
+        "interval_95": [
+          0.017411893654632894,
+          0.06514752655075468
+        ]
+      },
+      "dust_f1": {
+        "value": 0.07271906564720138,
+        "interval_95": [
+          0.03389790328744273,
+          0.12000377465290704
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9328860215053764,
+        "interval_95": [
+          0.8985531599491247,
+          0.9847847078276307
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [rank]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.8626712902235495,
+        "interval_95": [
+          0.7963476846397657,
+          0.9746113275190458
+        ]
+      },
+      "dust_precision": {
+        "value": 0.12145554313466235,
+        "interval_95": [
+          0.04544269518648003,
+          0.26896885253083275
+        ]
+      },
+      "dust_f1": {
+        "value": 0.21293233056809394,
+        "interval_95": [
+          0.08681830949881117,
+          0.4037181044536963
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9187176650019439,
+        "interval_95": [
+          0.8330702446724546,
+          0.9357999560957113
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [rank]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.28993468943465545,
+        "interval_95": [
+          0.11586231367786028,
+          0.49979615815794765
+        ]
+      },
+      "dust_precision": {
+        "value": 0.018135241432648965,
+        "interval_95": [
+          0.006656069904341114,
+          0.03559250070790165
+        ]
+      },
+      "dust_f1": {
+        "value": 0.03413533789418986,
+        "interval_95": [
+          0.012785892616959293,
+          0.06604091032636583
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.6316215053763441,
+        "interval_95": [
+          0.5634919353099602,
+          0.8389589320212504
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [rank]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.692183444503363,
+        "interval_95": [
+          0.592694453327648,
+          0.9510511280398476
+        ]
+      },
+      "dust_precision": {
+        "value": 0.11267908781351016,
+        "interval_95": [
+          0.04936818205419898,
+          0.24605042565544694
+        ]
+      },
+      "dust_f1": {
+        "value": 0.1938084977113732,
+        "interval_95": [
+          0.09341459526013776,
+          0.3491622390652935
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.5232811986004366,
+        "interval_95": [
+          0.4484718746835992,
+          0.8253447886050193
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [rank]",
+      "tuned_on": "m1",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.7824700848886168,
+        "interval_95": [
+          0.5624945017090572,
+          0.9410961958741322
+        ]
+      },
+      "dust_precision": {
+        "value": 0.9870955591368114,
+        "interval_95": [
+          0.9722738517318811,
+          0.9951188452248937
+        ]
+      },
+      "dust_f1": {
+        "value": 0.8729517874159842,
+        "interval_95": [
+          0.713555993783807,
+          0.9658521146665656
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.00024086021505376345,
+        "interval_95": [
+          0.0,
+          0.0003736196012324749
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [rank]",
+      "tuned_on": "m1",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.13553208115877313,
+        "interval_95": [
+          0.018984770795490255,
+          0.20048973750139923
+        ]
+      },
+      "dust_precision": {
+        "value": 1.0,
+        "interval_95": [
+          1.0,
+          1.0
+        ]
+      },
+      "dust_f1": {
+        "value": 0.23871114415449557,
+        "interval_95": [
+          0.03726212861978187,
+          0.33401324373683516
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [rank]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.7734766537406172,
+        "interval_95": [
+          0.6504905086585798,
+          0.8595163222285085
+        ]
+      },
+      "dust_precision": {
+        "value": 0.03842491423311974,
+        "interval_95": [
+          0.017555494798210353,
+          0.06372902001071644
+        ]
+      },
+      "dust_f1": {
+        "value": 0.07321275202233646,
+        "interval_95": [
+          0.03417729960982477,
+          0.11814072493686334
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9581075268817204,
+        "interval_95": [
+          0.9414291095108124,
+          0.9869955718709709
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [rank]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.9315362395690883,
+        "interval_95": [
+          0.8938029380070464,
+          0.9962827628207338
+        ]
+      },
+      "dust_precision": {
+        "value": 0.12315508132378003,
+        "interval_95": [
+          0.04322269629237324,
+          0.2810201442107351
+        ]
+      },
+      "dust_f1": {
+        "value": 0.2175488108559727,
+        "interval_95": [
+          0.0828235181674319,
+          0.4284728342672127
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.9521516791770089,
+        "interval_95": [
+          0.9225532754538279,
+          0.9606029994560572
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [rank]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.29415833276640135,
+        "interval_95": [
+          0.11884977199730035,
+          0.5070687696538736
+        ]
+      },
+      "dust_precision": {
+        "value": 0.01699638950381392,
+        "interval_95": [
+          0.006365003300327645,
+          0.032565547381302455
+        ]
+      },
+      "dust_f1": {
+        "value": 0.03213597121722903,
+        "interval_95": [
+          0.012241302736079604,
+          0.06039055377370905
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.6517333333333334,
+        "interval_95": [
+          0.5726186418099001,
+          0.8647779890960166
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [rank]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.7500383745918339,
+        "interval_95": [
+          0.670502433997797,
+          0.969087014330034
+        ]
+      },
+      "dust_precision": {
+        "value": 0.1139146274780751,
+        "interval_95": [
+          0.04733654246274139,
+          0.25820466285813953
+        ]
+      },
+      "dust_f1": {
+        "value": 0.19778932842686292,
+        "interval_95": [
+          0.08992332074277824,
+          0.37392537738263526
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.5519004754926882,
+        "interval_95": [
+          0.4706398720882842,
+          0.9079518547750592
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [rank]",
+      "tuned_on": "ls128",
+      "tested_on": "m1",
+      "sequences": 18,
+      "dust_recall": {
+        "value": 0.9767576781489292,
+        "interval_95": [
+          0.9437988630026148,
+          0.9999694594333753
+        ]
+      },
+      "dust_precision": {
+        "value": 0.5211062840458491,
+        "interval_95": [
+          0.3675249770695972,
+          0.6405782275615164
+        ]
+      },
+      "dust_f1": {
+        "value": 0.679627225062047,
+        "interval_95": [
+          0.5339947513364981,
+          0.7736116494923345
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.2742250896057348,
+        "interval_95": [
+          0.04872766661956502,
+          0.37699650318493777
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [rank]",
+      "tuned_on": "ls128",
+      "tested_on": "ls128",
+      "sequences": 5,
+      "dust_recall": {
+        "value": 0.8338252258286586,
+        "interval_95": [
+          0.7860270637378247,
+          0.8558970625978779
+        ]
+      },
+      "dust_precision": {
+        "value": 0.98529700732264,
+        "interval_95": [
+          0.9500067733743425,
+          0.9985646844014392
+        ]
+      },
+      "dust_f1": {
+        "value": 0.9032548606872766,
+        "interval_95": [
+          0.862081459178519,
+          0.9209890881997241
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.018262109114108277,
+        "interval_95": [
+          0.0013233348037053375,
+          0.03826281750189688
+        ]
+      }
+    }
+  ],
+  "transfer": [
+    {
+      "method": "no filter",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": null,
+        "interval_95": [
+          null,
+          null
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, published settings [raw]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [raw]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.14858641958080998,
+        "interval_95": [
+          -0.20067261861556707,
+          -0.05398962424649767
+        ]
+      },
+      "dust_precision": {
+        "value": 0.02169471585642785,
+        "interval_95": [
+          -0.007679869596906308,
+          0.03909075386870539
+        ]
+      },
+      "dust_f1": {
+        "value": 0.026922345477749715,
+        "interval_95": [
+          -0.025020950278769716,
+          0.05373227387319118
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.13887975118873175,
+        "interval_95": [
+          -0.3636543014996053,
+          -0.09847102497955074
+        ]
+      }
+    },
+    {
+      "method": "DROR, tuned",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [raw]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.12207655382210936,
+        "interval_95": [
+          -0.16692629670781667,
+          -0.04375415037261121
+        ]
+      },
+      "dust_precision": {
+        "value": 0.02346773195045751,
+        "interval_95": [
+          -0.006662016904814466,
+          0.039981645945566344
+        ]
+      },
+      "dust_f1": {
+        "value": 0.027654017979806544,
+        "interval_95": [
+          -0.024900953404584036,
+          0.05442381127168666
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.10598403062292533,
+        "interval_95": [
+          -0.35872138910812945,
+          -0.06083676994113707
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [raw]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.611587498720847,
+        "interval_95": [
+          -0.7029636742666733,
+          -0.5604443923497735
+        ]
+      },
+      "dust_precision": {
+        "value": 0.011599922463557566,
+        "interval_95": [
+          -0.0018494432290507845,
+          0.04137413598919937
+        ]
+      },
+      "dust_f1": {
+        "value": -0.5432896983775892,
+        "interval_95": [
+          -0.7163083071507044,
+          -0.46485262366315483
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.011513502198032237,
+        "interval_95": [
+          -0.02081150413700907,
+          -0.0009208103130755065
+        ]
+      }
+    },
+    {
+      "method": "boosted trees, no intensity",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.6345122473091271,
+        "interval_95": [
+          -0.6976186548882333,
+          -0.5693131912349682
+        ]
+      },
+      "dust_precision": {
+        "value": 0.052671726172980105,
+        "interval_95": [
+          0.01041230947677474,
+          0.16496570560267754
+        ]
+      },
+      "dust_f1": {
+        "value": -0.6124684730885787,
+        "interval_95": [
+          -0.7910252021264442,
+          -0.5677519573438092
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.11949121285524886,
+        "interval_95": [
+          -0.31041173375427517,
+          -0.06920415224913495
+        ]
+      }
+    },
+    {
+      "method": "no filter",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": null,
+        "interval_95": [
+          null,
+          null
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, published settings [raw]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [raw]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.12060344241104837,
+        "interval_95": [
+          0.021702723978146172,
+          0.22327539768240176
+        ]
+      },
+      "dust_precision": {
+        "value": 0.0008042252066347635,
+        "interval_95": [
+          -0.006537572092832071,
+          0.007821953480316694
+        ]
+      },
+      "dust_f1": {
+        "value": 0.002014713114513858,
+        "interval_95": [
+          -0.01110964908834542,
+          0.01530796873474269
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.04929032258064514,
+        "interval_95": [
+          0.005172680931348536,
+          0.09221789985600587
+        ]
+      }
+    },
+    {
+      "method": "DROR, tuned",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_precision": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [raw]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.014502120325645684,
+        "interval_95": [
+          0.005311439622941601,
+          0.03207193005573469
+        ]
+      },
+      "dust_precision": {
+        "value": -0.0014365553980481456,
+        "interval_95": [
+          -0.005273057477251094,
+          -1.6239948838248047e-06
+        ]
+      },
+      "dust_f1": {
+        "value": -0.0024745917597323655,
+        "interval_95": [
+          -0.008762858273708186,
+          5.626037084281509e-05
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.04225376344086018,
+        "interval_95": [
+          0.0051147474584086056,
+          0.08716426505064748
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [raw]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.13753014188417956,
+        "interval_95": [
+          0.053690436307853945,
+          0.2513548759884887
+        ]
+      },
+      "dust_precision": {
+        "value": -0.2523958667031364,
+        "interval_95": [
+          -0.3739113737804565,
+          -0.16803603498416742
+        ]
+      },
+      "dust_f1": {
+        "value": -0.0526226029798893,
+        "interval_95": [
+          -0.16195451615996626,
+          0.07110298713854389
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.03873835125448029,
+        "interval_95": [
+          0.0012515766664447832,
+          0.05693551780638399
+        ]
+      }
+    },
+    {
+      "method": "boosted trees, no intensity",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.1926378211669728,
+        "interval_95": [
+          0.057229510540916656,
+          0.3732037850181508
+        ]
+      },
+      "dust_precision": {
+        "value": -0.5063623653556418,
+        "interval_95": [
+          -0.6463739835767195,
+          -0.379658854460785
+        ]
+      },
+      "dust_f1": {
+        "value": -0.23497921169221359,
+        "interval_95": [
+          -0.4084248709282206,
+          -0.05380500975660054
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.3505605734767025,
+        "interval_95": [
+          0.05555768124325126,
+          0.4179929628870829
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [rank]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.06886494934553877,
+        "interval_95": [
+          -0.09745525336728067,
+          -0.018513770876062097
+        ]
+      },
+      "dust_precision": {
+        "value": -0.0016995381891176803,
+        "interval_95": [
+          -0.01236471399350103,
+          0.0036118411388974953
+        ]
+      },
+      "dust_f1": {
+        "value": -0.004616480287878755,
+        "interval_95": [
+          -0.025183779515291493,
+          0.005981359636581612
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.033434014175065085,
+        "interval_95": [
+          -0.08948303078137332,
+          -0.02342180395474258
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [rank]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.05785493008847087,
+        "interval_95": [
+          -0.08065839945058939,
+          -0.01832149135657779
+        ]
+      },
+      "dust_precision": {
+        "value": -0.0012355396645649386,
+        "interval_95": [
+          -0.012377675046972153,
+          0.004194448056929895
+        ]
+      },
+      "dust_f1": {
+        "value": -0.003980830715489714,
+        "interval_95": [
+          -0.02528470574820002,
+          0.00679863796147262
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.02861927689225152,
+        "interval_95": [
+          -0.08948303078137332,
+          -0.017746995171125435
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [rank]",
+      "tested_on": "ls128",
+      "tuned_on": "m1",
+      "minus_tuned_on": "ls128",
+      "dust_recall": {
+        "value": -0.6982931446698855,
+        "interval_95": [
+          -0.7768794560015626,
+          -0.6556027666574229
+        ]
+      },
+      "dust_precision": {
+        "value": 0.014702992677359972,
+        "interval_95": [
+          0.0014353155985608046,
+          0.04999322662565753
+        ]
+      },
+      "dust_f1": {
+        "value": -0.664543716532781,
+        "interval_95": [
+          -0.8282616944896489,
+          -0.5876792133423958
+        ]
+      },
+      "obstacle_loss": {
+        "value": -0.018262109114108277,
+        "interval_95": [
+          -0.03826281750189688,
+          -0.0013233348037053375
+        ]
+      }
+    },
+    {
+      "method": "Intensity, tuned [rank]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.06473229471392605,
+        "interval_95": [
+          0.00766384589388025,
+          0.12093793769959267
+        ]
+      },
+      "dust_precision": {
+        "value": 9.922218695625207e-05,
+        "interval_95": [
+          -0.004266495125226239,
+          0.003958715449742084
+        ]
+      },
+      "dust_f1": {
+        "value": 0.0004936863751350828,
+        "interval_95": [
+          -0.007263026988627262,
+          0.007779007257939478
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.025221505376344044,
+        "interval_95": [
+          0.0020260381064408388,
+          0.04470702901536165
+        ]
+      }
+    },
+    {
+      "method": "LIDROR, tuned [rank]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.004223643331745908,
+        "interval_95": [
+          0.00127361411775445,
+          0.00947179111432551
+        ]
+      },
+      "dust_precision": {
+        "value": -0.0011388519288350468,
+        "interval_95": [
+          -0.0034712370319402476,
+          -0.00024075560087053542
+        ]
+      },
+      "dust_f1": {
+        "value": -0.00199936667696083,
+        "interval_95": [
+          -0.005787679812746826,
+          -0.0004330738037642351
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.020111827956989292,
+        "interval_95": [
+          0.0019305823420838447,
+          0.0427269454346823
+        ]
+      }
+    },
+    {
+      "method": "boosted trees [rank]",
+      "tested_on": "m1",
+      "tuned_on": "ls128",
+      "minus_tuned_on": "m1",
+      "dust_recall": {
+        "value": 0.19428759326031242,
+        "interval_95": [
+          0.05455133737507825,
+          0.39127779230446097
+        ]
+      },
+      "dust_precision": {
+        "value": -0.4659892750909622,
+        "interval_95": [
+          -0.613030151591165,
+          -0.347767942310591
+        ]
+      },
+      "dust_f1": {
+        "value": -0.19332456235393725,
+        "interval_95": [
+          -0.36866046364974286,
+          -0.004693452248472816
+        ]
+      },
+      "obstacle_loss": {
+        "value": 0.273984229390681,
+        "interval_95": [
+          0.04872766661956502,
+          0.37662484417925657
+        ]
+      }
+    }
+  ],
+  "speed": {
+    "no filter": {
+      "median_ms": 0.005555000370804919,
+      "p95_ms": 0.009829649525272544
+    },
+    "LIDROR, published settings [raw]": {
+      "median_ms": 23.75453100012237,
+      "p95_ms": 38.44714360025136
+    },
+    "Intensity, tuned [raw]": {
+      "median_ms": 0.023763000172039028,
+      "p95_ms": 0.0466481003059016
+    },
+    "DROR, tuned": {
+      "median_ms": 70.18644500021765,
+      "p95_ms": 109.76216419971932
+    },
+    "LIDROR, tuned [raw]": {
+      "median_ms": 66.07452100024602,
+      "p95_ms": 100.87112444962258
+    },
+    "boosted trees [raw]": {
+      "median_ms": 165.7213604999015,
+      "p95_ms": 247.2570885004643
+    },
+    "boosted trees, no intensity": {
+      "median_ms": 148.34319100009452,
+      "p95_ms": 219.18796914992524
+    },
+    "Intensity, tuned [rank]": {
+      "median_ms": 0.04177649998382549,
+      "p95_ms": 0.0729620496258576
+    },
+    "LIDROR, tuned [rank]": {
+      "median_ms": 63.974022999900626,
+      "p95_ms": 104.19926099934855
+    },
+    "boosted trees [rank]": {
+      "median_ms": 157.71255699974063,
+      "p95_ms": 252.17228269971199
+    }
+  },
+  "settings": {
+    "no filter | m1 | 0": null,
+    "LIDROR, published settings [raw] | m1 | 0": null,
+    "Intensity, tuned [raw] | m1 | 0": {
+      "threshold": 35.0
+    },
+    "DROR, tuned | m1 | 0": {
+      "scale": 0.005,
+      "min_points": 8
+    },
+    "LIDROR, tuned [raw] | m1 | 0": {
+      "threshold": 35.0,
+      "scale": 0.005,
+      "min_points": 8
+    },
+    "boosted trees [raw] | m1 | 0": 0.98,
+    "boosted trees [raw] | m1 | 1": 0.98,
+    "boosted trees [raw] | m1 | 2": 0.98,
+    "boosted trees, no intensity | m1 | 0": 0.98,
+    "boosted trees, no intensity | m1 | 1": 0.98,
+    "boosted trees, no intensity | m1 | 2": 0.98,
+    "no filter | ls128 | 0": null,
+    "LIDROR, published settings [raw] | ls128 | 0": null,
+    "Intensity, tuned [raw] | ls128 | 0": {
+      "threshold": 106.0
+    },
+    "DROR, tuned | ls128 | 0": {
+      "scale": 0.005,
+      "min_points": 8
+    },
+    "LIDROR, tuned [raw] | ls128 | 0": {
+      "threshold": 106.0,
+      "scale": 0.005,
+      "min_points": 8
+    },
+    "boosted trees [raw] | ls128 | 0": 0.92,
+    "boosted trees [raw] | ls128 | 1": 0.92,
+    "boosted trees [raw] | ls128 | 2": 0.92,
+    "boosted trees, no intensity | ls128 | 0": 0.86,
+    "boosted trees, no intensity | ls128 | 1": 0.86,
+    "boosted trees, no intensity | ls128 | 2": 0.8400000000000001,
+    "Intensity, tuned [rank] | m1 | 0": {
+      "threshold": 87.645625
+    },
+    "LIDROR, tuned [rank] | m1 | 0": {
+      "threshold": 87.645625,
+      "scale": 0.005,
+      "min_points": 8
+    },
+    "boosted trees [rank] | m1 | 0": 0.98,
+    "boosted trees [rank] | m1 | 1": 0.98,
+    "boosted trees [rank] | m1 | 2": 0.98,
+    "Intensity, tuned [rank] | ls128 | 0": {
+      "threshold": 94.271875
+    },
+    "LIDROR, tuned [rank] | ls128 | 0": {
+      "threshold": 94.271875,
+      "scale": 0.005,
+      "min_points": 8
+    },
+    "boosted trees [rank] | ls128 | 0": 0.92,
+    "boosted trees [rank] | ls128 | 1": 0.92,
+    "boosted trees [rank] | ls128 | 2": 0.92
+  }
+}

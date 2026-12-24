@@ -92,7 +92,7 @@ def markdown(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", help="Folder that holds one folder per sensor")
-    parser.add_argument("--sensors", nargs=2, default=["ouster", "ls128"], metavar=("A", "B"), help=f"Two of {SENSORS}")
+    parser.add_argument("--sensors", nargs=2, default=["ouster", "ls64"], metavar=("A", "B"), help=f"Two of {SENSORS}")
     parser.add_argument("--train", type=int, default=150)
     parser.add_argument("--tune", type=int, default=60)
     parser.add_argument("--test", type=int, default=150)
