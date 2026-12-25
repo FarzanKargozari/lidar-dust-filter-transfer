@@ -178,6 +178,12 @@ def test_no_method_is_tested_on_a_session_that_it_learned_from(loaded):
     assert len(tested) == 2 * 2 * len(clouds) and not any(tested)
 
 
+def test_empty_folds_are_passed_over():
+    assert studies.tuning_and_training([[], ["a"], ["b", "c"]]) == (["a"], ["b", "c"])
+    with pytest.raises(ValueError, match="three folds"):
+        studies.tuning_and_training([[], [], ["a"]])
+
+
 def test_controlled_study_changes_only_what_it_says(loaded):
     clouds, read, where = loaded
     _, models, fold_of = studies.transfer(clouds, where, ["ouster", "ls128"], methods=few_methods, log=quiet)
@@ -197,12 +203,12 @@ def test_no_tuned_rule_beats_the_ceiling(loaded):
 
 
 def test_command_writes_all_results(dataset, tmp_path, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["run", str(dataset), "--sensors", "ouster", "ls128", "--pair", "ouster", "ls128",
+    monkeypatch.setattr(sys, "argv", ["run", str(dataset), "--sensors", "ouster", "ls128", "--pairs", "ouster,ls128",
                                       "--seeds", "0", "--out", str(tmp_path)])
     run.main()
     saved = json.loads((tmp_path / "results.json").read_text())
     assert {"transfer", "shared", "controlled"} <= set(saved)
     report.write(saved, tmp_path)
-    for name in ("transfer", "shared", "controlled"):
+    for name in ("transfer", "shared-ouster-ls128", "controlled"):
         assert "| Method | Tuned on |" in (tmp_path / f"{name}.md").read_text()
     assert "delete every point" in (tmp_path / "ceiling.md").read_text()

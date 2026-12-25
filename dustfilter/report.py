@@ -44,10 +44,12 @@ NOTE = "Brackets hold 95% intervals from resampling whole sessions.\n"
 
 def write(result, out):
     out = Path(out)
-    for name in ("transfer", "shared"):
-        part, text = result[name], [f"# {name.capitalize()} study\n", NOTE]
-        for goal, title in (("recall", "Tuned to remove 90% of dust"), ("f1", "Tuned for the best F1")):
-            text += [f"## {title}\n", table([r for r in part["scores"] if r["goal"] == goal]),
+    studies = {"transfer": result["transfer"], **{f"shared-{p.replace(',', '-')}": v for p, v in result["shared"].items()}}
+    for name, part in studies.items():
+        title = "Transfer" if name == "transfer" else "Shared scenes: " + " and ".join(name.split("-")[1:])
+        text = [f"# {title}\n", NOTE]
+        for goal, heading in (("recall", "Tuned to remove 90% of dust"), ("f1", "Tuned for the best F1")):
+            text += [f"## {heading}\n", table([r for r in part["scores"] if r["goal"] == goal]),
                      "### Change from the same method tuned on the tested sensor\n",
                      table([r for r in part["change"] if r["goal"] == goal], sign=True)]
         text += ["## Neighbour filter search\n", edges(part["settings"])]
@@ -76,7 +78,7 @@ def figures(result, out):
     import matplotlib.pyplot as plt
     sensors = result["config"]["sensors"]
     found = {(r["method"], r["goal"], r["tuned_on"], r["tested_on"]): r for r in result["transfer"]["scores"]}
-    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.2), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(5 + 0.95 * len(sensors), 1.8 + 0.6 * len(sensors)), layout="constrained")
     for ax, key, title, colours in zip(axes, ("dust_f1", "obstacle_loss"), ("Dust F1 (higher is better)", "Obstacle points lost (lower is better)"),
                                        ("Blues", "Oranges")):
         grid = [[found["boosted trees", "recall", a, b][key]["value"] for b in sensors] for a in sensors]

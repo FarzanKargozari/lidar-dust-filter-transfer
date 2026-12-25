@@ -20,18 +20,17 @@ GOALS = ("recall", "f1")
 
 
 def load(root, sensors, log=print):
-    """Read and measure all frames. Returns the clouds, the frames as read, and the session of each sequence."""
-    frames = [f for s in sensors for f in find_frames(root, s)]
-    where = sessions(frames)
-    clouds, read = [], defaultdict(list)
-    for f in frames:
-        read[f.sensor].append((f, f.load()))
-    for sensor in sensors:
-        ranks = IntensityScale("rank", intensity_sample([c for _, c in read[sensor]]))
-        clouds += [measure(f, where[f.sensor, f.sequence], *c, ranks) for f, c in read[sensor]]
-        log(f"{sensor:7}{len(read[sensor]):5} frames, {len({f.sequence for f, _ in read[sensor]}):3} sequences, "
-            f"{len({where[f.sensor, f.sequence] for f, _ in read[sensor]}):3} sessions")
-    return clouds, read, where
+    """Read and measure all frames. Returns the clouds, the frames and an intensity sample of each sensor, and the session of each sequence."""
+    frames = {s: find_frames(root, s) for s in sensors}
+    where = sessions([f for group in frames.values() for f in group])
+    clouds, samples = [], {}
+    for sensor, group in frames.items():
+        samples[sensor] = intensity_sample(f.load() for f in group)
+        ranks = IntensityScale("rank", samples[sensor])
+        clouds += [measure(f, where[f.sensor, f.sequence], *f.load(), ranks) for f in group]
+        log(f"{sensor:7}{len(group):5} frames, {len({f.sequence for f in group}):3} sequences, "
+            f"{len({where[f.sensor, f.sequence] for f in group}):3} sessions")
+    return clouds, (frames, samples), where
 
 
 class Tally:
@@ -75,20 +74,28 @@ def with_seeds(methods, seeds):
     return [(m, s) for m in range(len(methods())) for s in (seeds if isinstance(methods()[m], BoostedTrees) else seeds[:1])]
 
 
+def tuning_and_training(groups):
+    """The first group that has frames is for tuning and the others are for training. A sensor with few sessions can leave a group empty."""
+    filled = [g for g in groups if g]
+    if len(filled) < 2:
+        raise ValueError("A sensor needs recordings in at least three folds")
+    return filled[0], [c for g in filled[1:] for c in g]
+
+
 def transfer(clouds, where, sensors, folds=4, seeds=(0,), methods=all_methods, log=print):
     """Cross-validation over sessions: every sequence is tested once, by models that never saw its session."""
     fold_of, tally = session_folds(where, folds), Tally()
     models = {}
+    part = defaultdict(list)
+    for c in clouds:
+        part[c.sensor, fold_of[c.session]].append(c)
     for fold in range(folds):
-        part = defaultdict(list)
-        for c in clouds:
-            f = fold_of[c.session]
-            part[c.sensor, "test" if f == fold else "tune" if f == (fold + 1) % folds else "train"].append(c)
-        tests = [c for s in sensors for c in part[s, "test"]]
+        tests = [c for s in sensors for c in part[s, fold]]
         for source in sensors:
+            tune, train = tuning_and_training([part[source, (fold + step) % folds] for step in range(1, folds)])
             for index, seed in with_seeds(methods, seeds):
                 method = methods()[index]
-                fit_and_test(tally, method, source, part[source, "train"], part[source, "tune"], tests, seed, fold)
+                fit_and_test(tally, method, source, train, tune, tests, seed, fold)
                 models[method.name, source, fold, seed] = method
             log(f"transfer: fold {fold + 1} of {folds}, tuned on {source}")
     return tally, models, fold_of
@@ -107,7 +114,7 @@ def shared(clouds, where, pair, seeds=(0,), methods=all_methods, log=print):
             train, tune = [c for c in rest if c.sequence not in held], [c for c in rest if c.sequence in held]
             for index, seed in with_seeds(methods, seeds):
                 fit_and_test(tally, methods()[index], source, train, tune, tests, seed, fold)
-        log(f"shared: {session} left out ({len(tests)} test frames)")
+        log(f"shared: {' and '.join(pair)}, {session} left out ({len(tests)} test frames)")
     return tally
 
 
@@ -115,7 +122,7 @@ def controlled(read, where, models, fold_of, sensors, seeds=(0,), names=("booste
                log=print):
     """Test each sensor's own models on its own clouds, unchanged and with one property changed."""
     tally = Tally()
-    samples = {s: intensity_sample([c for _, c in read[s]]) for s in sensors}
+    frames, samples = read
     for sensor in sensors:
         changes = {"unchanged": lambda p, i, y, rng: (p, i, y)}
         for other in sensors:
@@ -126,7 +133,8 @@ def controlled(read, where, models, fold_of, sensors, seeds=(0,), names=("booste
             keep = rng.random(len(p)) < 0.5
             return p[keep], i[keep], y[keep]
         changes["half of the points"] = half
-        for number, (frame, (p, i, y)) in enumerate(read[sensor]):
+        for number, frame in enumerate(frames[sensor]):
+            p, i, y = frame.load()
             session = where[frame.sensor, frame.sequence]
             for change, apply in changes.items():
                 cloud = measure(frame, session, *apply(p, i, y, np.random.default_rng(number)))
